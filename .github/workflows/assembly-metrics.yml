@@ -1,0 +1,46 @@
+name: FASTA assembly metrics
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assembly-stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Test FASTA parser
+        run: python -m unittest discover -s tests -v
+
+      - name: Recalculate metrics from committed assembly outputs
+        run: python scripts/assembly_metrics.py --output reports/assembly_metrics.json
+
+      - name: Upload machine-readable metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: assembly-metrics
+          path: reports/assembly_metrics.json
+
+      - name: Publish metrics in repository
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reports/assembly_metrics.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Update derived FASTA assembly statistics [skip ci]"
+            git push
+          fi

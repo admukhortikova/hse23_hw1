@@ -12,6 +12,19 @@ This repository documents a short-read assembly workflow using paired-end and ma
 
 These are course notes and outputs, **not a standalone automated assembly pipeline**. Several commands use paths specific to the original teaching environment and require the corresponding input reads and tools to reproduce.
 
+## Recalculating assembly statistics
+
+The [FASTA metrics script](scripts/assembly_metrics.py) recomputes basic properties of the **five committed assembly FASTA files** using the Python standard library. It measures sequence counts, total bases, longest sequence, N50/L50, GC content (excluding Ns) and unresolved N bases.
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/assembly_metrics.py --output reports/assembly_metrics.json
+```
+
+[GitHub Actions](.github/workflows/assembly-metrics.yml) runs the same tests and calculation and publishes a [machine-readable summary](reports/assembly_metrics.json) after a successful run. The summary distinguishes contigs, scaffold files and single extracted scaffolds.
+
+**Methodological scope:** These are derived statistics from FASTA outputs already committed to this repository. They do **not** reproduce read subsampling, QC, Platanus assembly, scaffolding or gap closing; the original raw reads and software environment are not packaged here. In particular, N50 of an extracted single longest scaffold is not a meaningful whole-assembly continuity metric.
+
 ## Original coursework notes (Russian)
 
 # hse23_hw1
