@@ -2,6 +2,8 @@
 from pathlib import Path
 import sys
 import tempfile
+import subprocess
+import json
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -31,6 +33,19 @@ class FastaMetricsTests(unittest.TestCase):
             self.assertEqual(result["other_iupac_bases"], 1)
             self.assertEqual(result["n_bases"], 1)
             self.assertEqual(result["n50_bases"], 6)
+
+    def test_cli_writes_metrics_json(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fasta = Path(folder) / "toy.fa"
+            output = Path(folder) / "metrics.json"
+            fasta.write_text(">toy\\nACGTN\\n")
+            subprocess.run([
+                sys.executable,
+                str(Path(__file__).resolve().parents[1] / "scripts" / "assembly_metrics.py"),
+                str(fasta), "--output", str(output)
+            ], check=True, capture_output=True, text=True)
+            payload = json.loads(output.read_text())
+            self.assertEqual(payload["files"][str(fasta)]["total_bases"], 5)
 
     def test_malformed_input_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
