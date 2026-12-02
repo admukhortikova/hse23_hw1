@@ -38,7 +38,7 @@ class FastaMetricsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             fasta = Path(folder) / "toy.fa"
             output = Path(folder) / "metrics.json"
-            fasta.write_text(">toy\\nACGTN\\n")
+            fasta.write_text(chr(10).join([">toy", "ACGTN", ""]))
             subprocess.run([
                 sys.executable,
                 str(Path(__file__).resolve().parents[1] / "scripts" / "assembly_metrics.py"),
