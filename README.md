@@ -16,6 +16,19 @@ These are course notes and outputs, **not a standalone automated assembly pipeli
 
 The [FASTA metrics script](scripts/assembly_metrics.py) recomputes basic properties of the **five committed assembly FASTA files** using the Python standard library. It measures sequence counts, total bases, longest sequence, N50/L50, GC content (excluding Ns) and unresolved N bases.
 
+The [successful GitHub Actions run](https://github.com/admukhortikova/hse23_hw1/actions/runs/46903338063) recalculated these statistics directly from the checked-in sequences:
+
+| Output file | Sequences | Total bases | N50 (bp) | GC% (excluding Ns) | N bases |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Contigs](data/Poil_contig.fa) | 611 | 3,925,671 | 54,904 | 46.61 | 0 |
+| [Scaffolds](data/Poil_scaffold.fa) | 67 | 3,875,528 | 3,834,404 | 46.61 | 6,313 |
+| [Gap-closed scaffolds](data/Poil_gapClosed.fa) | 67 | 3,921,741 | 3,880,331 | 46.61 | 1,542 |
+
+The number of unresolved N bases fell from **6,313** in the scaffold output to **1,542** after gap closing. This reports an observed change in the stored FASTA files, not independent verification of assembly accuracy or read-level improvements. Total lengths also change between stages.
+
+The two separately saved longest-scaffold FASTA files are evaluated in the [full JSON results](reports/assembly_metrics.json), but omitted from the table because single-record N50 is simply that record's length.
+
+
 ```bash
 python -m unittest discover -s tests -v
 python scripts/assembly_metrics.py --output reports/assembly_metrics.json
