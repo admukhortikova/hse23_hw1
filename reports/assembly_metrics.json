@@ -1,0 +1,67 @@
+{
+  "source": "FASTA files committed from original 2023 bioinformatics coursework",
+  "scope": "Post-hoc basic assembly statistics; read trimming, assembly and gap closing not rerun",
+  "definition": "N50 is the sequence length at which cumulative sorted lengths reach 50% of total bases; GC% excludes N and other IUPAC symbols",
+  "files": {
+    "data/Poil_contig.fa": {
+      "sequence_count": 611,
+      "total_bases": 3925671,
+      "longest_sequence_bases": 179307,
+      "shortest_sequence_bases": 87,
+      "n50_bases": 54904,
+      "l50_sequences": 25,
+      "n_bases": 0,
+      "n_fraction": 0.0,
+      "gc_percent_excluding_N_and_other": 46.6133,
+      "other_iupac_bases": 0
+    },
+    "data/Poil_scaffold.fa": {
+      "sequence_count": 67,
+      "total_bases": 3875528,
+      "longest_sequence_bases": 3834404,
+      "shortest_sequence_bases": 101,
+      "n50_bases": 3834404,
+      "l50_sequences": 1,
+      "n_bases": 6313,
+      "n_fraction": 0.001628939334201688,
+      "gc_percent_excluding_N_and_other": 46.6063,
+      "other_iupac_bases": 0
+    },
+    "data/Poil_gapClosed.fa": {
+      "sequence_count": 67,
+      "total_bases": 3921741,
+      "longest_sequence_bases": 3880331,
+      "shortest_sequence_bases": 101,
+      "n50_bases": 3880331,
+      "l50_sequences": 1,
+      "n_bases": 1542,
+      "n_fraction": 0.00039319271721411487,
+      "gc_percent_excluding_N_and_other": 46.6066,
+      "other_iupac_bases": 0
+    },
+    "data/longest_scaffold.fna": {
+      "sequence_count": 1,
+      "total_bases": 3834404,
+      "longest_sequence_bases": 3834404,
+      "shortest_sequence_bases": 3834404,
+      "n50_bases": 3834404,
+      "l50_sequences": 1,
+      "n_bases": 6034,
+      "n_fraction": 0.001573647429952608,
+      "gc_percent_excluding_N_and_other": 46.6194,
+      "other_iupac_bases": 0
+    },
+    "data/longest_scaffold_gapclosed.fna": {
+      "sequence_count": 1,
+      "total_bases": 3880331,
+      "longest_sequence_bases": 3880331,
+      "shortest_sequence_bases": 3880331,
+      "n50_bases": 3880331,
+      "l50_sequences": 1,
+      "n_bases": 1507,
+      "n_fraction": 0.0003883689303824854,
+      "gc_percent_excluding_N_and_other": 46.6195,
+      "other_iupac_bases": 0
+    }
+  }
+}
