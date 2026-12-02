@@ -82,7 +82,7 @@ def analyze_fasta(path: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("files", nargs="*", default=list(DEFAULT_FILES), type=Path)
+    parser.add_argument("files", nargs="*", default=[Path(name) for name in DEFAULT_FILES], type=Path)
     parser.add_argument("--output", default=Path("reports/assembly_metrics.json"), type=Path)
     args = parser.parse_args()
     output = {
