@@ -1,3 +1,19 @@
+# Sequencing quality control and genome assembly
+
+*HSE University bioinformatics coursework.*
+
+This repository documents a short-read assembly workflow using paired-end and mate-pair reads. The original work covers read subsampling, quality control with **FastQC** and **MultiQC**, read trimming, assembly and scaffolding with **Platanus**, and extraction of assembled sequences with **seqtk**.
+
+### Contents
+
+- `scr/hse23_hw1.ipynb` — coursework notebook.
+- `data/` — assembled sequence files generated in the coursework, including contigs, scaffolds, gap-closed assemblies and extracted long scaffolds.
+- Original commands, figures, and additional Colab links are documented below.
+
+These are course notes and outputs, **not a standalone automated assembly pipeline**. Several commands use paths specific to the original teaching environment and require the corresponding input reads and tools to reproduce.
+
+## Original coursework notes (Russian)
+
 # hse23_hw1
 **1. Создание ссылок в папке**  
 ls /usr/share/data-minor-bioinf/assembly/* | xargs -tI{} ln -s {}  
