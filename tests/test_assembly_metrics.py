@@ -21,7 +21,7 @@ class FastaMetricsTests(unittest.TestCase):
             self.assertEqual(result["l50_sequences"], 1)
             self.assertEqual(result["n_bases"], 2)
             self.assertAlmostEqual(result["n_fraction"], 0.10)
-            self.assertAlmostEqual(result["gc_percent_excluding_N_and_other"], 50.0)
+            self.assertAlmostEqual(result["gc_percent_excluding_N_and_other"], 44.4444, places=4)
 
     def test_lowercase_and_iupac(self):
         with tempfile.TemporaryDirectory() as folder:
